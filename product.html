@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>BookLand - Chi tiết sản phẩm</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+
+body{
+  background:#f6f6f6;
+  color:#333;
+}
+
+/* BREADCRUMB */
+.breadcrumb{
+  max-width:1200px;
+  margin:20px auto;
+  font-size:14px;
+  color:#777;
+	padding-top: 200px;
+}
+
+/* MAIN */
+.product-wrapper{
+  max-width:1200px;
+  margin:20px auto;
+  background:white;
+  padding:40px;
+  display:flex;
+  gap:40px;
+}
+
+/* LEFT IMAGE */
+.product-img{
+  width:35%;
+}
+
+.product-img img{
+  width:100%;
+  border:1px solid #ddd;
+}
+
+/* RIGHT INFO */
+.product-info{
+  flex:1;
+}
+
+.product-info h1{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.meta{
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.rating{
+  color:#f4a825;
+  margin-bottom:15px;
+}
+
+.price{
+  background:#ff9800;
+  color:white;
+  display:inline-block;
+  padding:10px 25px;
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.details{
+  margin:20px 0;
+  line-height:1.7;
+}
+
+.details li{
+  list-style:none;
+  margin-bottom:6px;
+}
+
+/* OPTIONS */
+.options{
+  display:flex;
+  gap:40px;
+  margin:20px 0;
+}
+
+.option-box span{
+  display:inline-block;
+  padding:6px 12px;
+  border:1px solid #ccc;
+  margin-right:6px;
+  cursor:pointer;
+}
+
+.option-box span.active{
+  border:2px solid #4e8577;
+  color:#4e8577;
+}
+
+/* BUY BUTTON */
+.buy-btn{
+  width:100%;
+  background:#90b4a9;
+  color:white;
+  border:none;
+  padding:16px;
+  font-size:16px;
+  margin-top:10px;
+  cursor:not-allowed;
+}
+
+/* FAVORITE */
+.favorite{
+  margin-top:15px;
+  color:#888;
+  cursor:pointer;
+}
+
+/* TABS */
+.tabs{
+  max-width:1200px;
+  margin:40px auto;
+  background:white;
+  padding:30px;
+}
+
+.tab-header{
+  display:flex;
+  gap:40px;
+  border-bottom:1px solid #ddd;
+}
+
+.tab-header div{
+  padding:10px 0;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.tab-header .active{
+  color:#4e8577;
+  border-bottom:3px solid #4e8577;
+}
+
+.tab-content{
+  margin-top:20px;
+  line-height:1.7;
+  display:none;
+}
+
+.tab-content.active{
+  display:block;
+}
+.buy-btn{
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  background: #4e8577;
+  transition: 0.25s;
+}
+
+/* Hover khi còn hàng */
+.buy-btn:not(:disabled):hover{
+  background: #3b6f62;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Khi hết hàng */
+.buy-btn:disabled{
+  background: #ccc;
+  cursor: not-allowed;
+}
+.buy-btn:not(:disabled){
+  cursor: pointer;
+}
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.header{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+}
+
+/* LOGO */
+.logo img{
+  height: 55px;
+  padding-left: 150px;
+}
+
+/* SEARCH */
+.search-box{
+ 
+  display: flex;
+  width: 420px;
+  border: 2px solid #4e8577;
+  border-radius: 30px;
+  background: #fff;
+  padding: 2px;          /* QUAN TRỌNG: tạo khoảng để nút tròn */
+}
+
+
+.search-box input{
+  flex: 1;
+  border: none;
+  padding: 0px 18px;
+  outline: none;
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+
+.search-box button{
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;     /* TRÒN */
+  background: #4e8577;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+
+/* RIGHT */
+.header-actions{
+  display: flex;
+  padding-right: 150px;
+  gap: 18px;
+  color: #333;
+}
+
+.header-actions a{
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.lang{
+  font-size: 14px;
+}
+
+/* ICON */
+.icon{
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* CART */
+.cart{
+  position: relative;
+  cursor: pointer;
+}
+
+.cart i{
+  font-size: 22px;
+}
+
+.cart-count{
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #1e40ff;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+
+/* BANNER */
+.banner{
+  height: 180px;
+ 
+}
+
+.banner-content{
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  color: #fff;
+}
+/* MENU BAR */
+.main-menu{
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 15px 60px;
+ 
+}
+
+/* ALL CATEGORIES */
+.categories{
+  position: relative;
+  margin-left: 150px;
+}
+
+.categories-btn{
+  background: #4e8577;
+  color: #fff;
+  border: none;
+  padding: 14px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+	border-radius: 15px;
+}
+
+/* DROPDOWN */
+.categories-list{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 280px;
+  background: #fff;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  display: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 99;
+}
+
+.categories:hover .categories-list{
+  display: block;
+}
+
+.categories-list li a{
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+
+.categories-list li a:hover{
+  background: #f2f2f2;
+  color: #4e8577;
+}
+
+/* MENU LINKS */
+.menu-links{
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  margin-left: 40px;  /* CHÌA KHÓA */
+  padding: 0;
+}
+
+.menu-links a{
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.menu-links a:hover{
+  color: #4e8577;
+}
+.banner-dots{
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 5;
+}
+
+.dot{
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active{
+  background: #fff;
+}
+/* Dải xanh trên */
+.footer-top {
+  background: #4e8577;
+  display: flex;
+  justify-content: space-around;
+  padding: 20px 40px;
+  color: #fff;
+}
+
+.footer-top-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-top-item i {
+  font-size: 32px;
+}
+
+/* Nội dung chính */
+.footer-main {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding: 50px 80px;
+  background: #fff;
+}
+
+.footer-col h4 {
+  margin-bottom: 15px;
+  color: #4e8577;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #333;
+}
+
+.footer-col ul li a:hover {
+  color: #4e8577;
+}
+
+.footer-logo {
+  width: 120px;
+  margin-bottom: 15px;
+}
+
+/* Đăng ký email */
+.newsletter {
+  display: flex;
+  margin-top: 10px;
+}
+
+.newsletter input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  flex: 1;
+}
+
+.newsletter button {
+  background: #4e8577;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.newsletter button:hover {
+  opacity: 0.9;
+}
+
+/* Fanpage */
+.fanpage-img {
+  width: 100%;
+  border: 1px solid #ddd;
+}
+
+/* Bản quyền */
+.footer-bottom {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+.book-grid{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+  padding: 40px;
+}
+
+.book-card{
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.book-img{
+  position: relative;
+  overflow: hidden;
+}
+
+.book-img img{
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+/* hover overlay */
+.book-actions{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.book-img:hover .book-actions{
+  opacity: 1;
+}
+
+.book-actions button{
+  width: 45px;
+  height: 45px;
+  border: none;
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.book-actions i{
+  font-size: 18px;
+}
+
+.price{
+  color: #2f7d6d;
+  font-weight: bold;
+}
+
+.stock{
+  color: orange;
+  font-size: 14px;
+}
+.modal{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content{
+  background: #fff;
+  width: 800px;
+  padding: 30px;
+  position: relative;
+}
+
+.close{
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal-body{
+  display: flex;
+  gap: 30px;
+}
+
+.modal-body img{
+  width: 300px;
+  object-fit: cover;
+}
+
+.modal-price{
+  background: orange;
+  color: #fff;
+  padding: 8px 15px;
+  display: inline-block;
+  margin: 10px 0;
+}
+
+.add-cart-btn{
+  background: #2f7d6d;
+  color: #fff;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+.category-title{
+  display: flex;
+  align-items: center;          /* QUAN TRỌNG */
+  gap: 15px;
+  margin: 40px 40px 25px;
+}
+
+/* Khung chữ xanh */
+.category-label{
+  background: #2f7d6d;
+  color: #fff;
+  padding: 10px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;               /* QUAN TRỌNG */
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.col-md-3{
+		margin-left: 120px;
+	}
+.main-menu1{
+		text-align: center;
+		font-size: 110%;
+		margin-top: 100px;
+	    
+	}
+.categories-list a{
+  text-decoration: none;
+  color: inherit; /* giữ màu chữ gốc */
+}
+</style>
+</head>
+
+<body>
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="imgs/LOGO-removebg-preview (2).png" alt="Book Land">
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+      <input type="text" placeholder="Nhập từ khóa tìm kiếm">
+      <button>
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+    <!-- RIGHT ACTIONS -->
+    <div class="header-actions">
+      
+      <a href="dangky.html">Đăng ký</a>
+      <a href="dangnhap.html">Đăng nhập</a>
+
+     
+
+      <!-- GIỎ HÀNG -->
+ 
+  <div class="cart">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span class="cart-count">0</span>
+  </div>
+    </div>
+
+  </div>
+	<nav class="main-menu">
+
+  <!-- ALL CATEGORIES -->
+  <div class="categories">
+    <button class="categories-btn">
+      <i class="fa-solid fa-bars"></i>
+      Tất cả các danh mục
+    </button>
+
+    <ul class="categories-list">
+      <li><a href="allbooks_.html">Tất cả sách</a></li>
+      <li><a href="vientuong_.html">Viễn tưởng</a></li>
+      <li><a href="phihucau_.html">Phi hư cấu</a></li>
+      <li><a href="thoca_.html">Thơ ca</a></li>
+      <li><a href="bookvn.html">Sách về Việt Nam</a></li>
+    </ul>
+  </div>
+
+  <!-- MENU RIGHT -->
+  <ul class="menu-links">
+    <li><a href="allbooks_.html">Tất cả sách</a></li>
+    <li><a href="newarrival_.html">Hàng mới về</a></li>
+    <li><a href="faq.html">Câu hỏi thường gặp</a></li>
+    <li><a href="contact.html">Liên hệ</a></li>
+    <li><a href="aboutus_.html">Về chúng tôi</a></li>
+  </ul>
+
+</nav>
+</header>
+<div class="breadcrumb">
+  Trang chủ &nbsp;›&nbsp; Hàng mới về &nbsp;›&nbsp; <span id="bc-title"></span>
+</div>
+
+<div class="product-wrapper">
+
+  <div class="product-img">
+    <img id="p-img">
+  </div>
+
+  <div class="product-info">
+    <h1 id="p-title"></h1>
+
+    <div class="meta">
+      Tác giả: <b id="p-author"></b> &nbsp;&nbsp;|&nbsp;&nbsp; Thể loại: <b id="p-cat"></b>
+    </div>
+
+    <div class="rating">★★★★★</div>
+
+    <div class="price" id="p-price"></div>
+
+    <ul class="details" id="p-info"></ul>
+
+    <div class="options">
+      <div class="option-box">
+        Condition:<br>
+        <span class="active">New</span>
+        <span>Very good</span>
+      </div>
+      <div class="option-box">
+        Format:<br>
+        <span class="active">Paperback</span>
+      </div>
+    </div>
+
+    <button class="buy-btn" id="buyBtn"></button>
+
+  </div>
+</div>
+
+<div class="tabs">
+
+  <div class="tab-header">
+    <div class="active" onclick="openTab(0)">MÔ TẢ</div>
+    <div onclick="openTab(1)">THÔNG TIN</div>
+    <div onclick="openTab(2)">ĐÁNH GIÁ</div>
+  </div>
+
+  <div class="tab-content active" id="tab0"></div>
+  <div class="tab-content" id="tab1"></div>
+  <div class="tab-content" id="tab2">Chưa có đánh giá.</div>
+
+</div>
+<!-- FOOTER -->	
+	<footer class="footer">
+  <!-- Dải trên cùng -->
+  <div class="footer-top">
+    <div class="footer-top-item">
+      <i class="fa-solid fa-truck"></i>
+      <div>
+        <strong>MIỄN PHÍ VẬN CHUYỂN</strong>
+        <p>Đơn hàng từ 500.000 VND</p>
+      </div>
+    </div>
+
+    <div class="footer-top-item">
+      <i class="fa-solid fa-rotate"></i>
+      <div>
+        <strong>DỄ DÀNG TIỆN LỢI</strong>
+        <p>Đặt sách theo yêu cầu</p>
+      </div>
+    </div>
+
+    <div class="footer-top-item">
+      <i class="fa-solid fa-gift"></i>
+      <div>
+        <strong>TÍCH ĐIỂM ĐỔI QUÀ</strong>
+        <p>Nhận nhiều ưu đãi</p>
+      </div>
+    </div>
+
+    <div class="footer-top-item">
+      <i class="fa-solid fa-star"></i>
+      <div>
+        <strong>DỊCH VỤ 5 SAO</strong>
+        <p>150+ ratings từ Facebook</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nội dung footer -->
+  <div class="footer-main">
+    <div class="footer-col">
+      <img src="imgs/LOGO-removebg-preview (2).png" alt="Book Land" class="footer-logo">
+      <p>
+        Book Land Bookstore:<br>
+        An online foreign-language bookstore based in Hanoi.
+      </p>
+      <p>Email: bookland@gmail.com</p>
+      <p>Phone: 0392115222</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>THÔNG TIN CHI TIẾT</h4>
+      <ul>
+        <li><a href="#">Về chúng tôi</a></li>
+        <li><a href="#">Hướng dẫn mua sách</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Liên hệ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>CHÍNH SÁCH</h4>
+      <ul>
+        <li><a href="#">Quy định sử dụng</a></li>
+        <li><a href="#">Chính sách bảo mật</a></li>
+        <li><a href="#">Chính sách vận chuyển</a></li>
+        <li><a href="#">Chính sách đổi trả</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>FANPAGE</h4>
+      <img src="imgs/fanpage.png" alt="Fanpage" class="fanpage-img">
+    </div>
+  </div>
+
+  <!-- Bản quyền -->
+  <div class="footer-bottom">
+    © 2026 Book Land Bookstore | Designed for BaoNgoc&amp;NgocHan
+  </div>
+</footer>
+<script>
+const books = {
+  s1:{
+    title:"Pnin (Penguin Modern Classics)",
+    author:"Vladimir Nabokov",
+    cat:"Tiểu thuyết",
+    price:"330.000 VND",
+    img:"imgs/S1.jpg",
+	stock: "HẾT HÀNG",
+    desc:`Giáo sư Timofey Pnin, một người Nga sống lưu vong sau thời Sa hoàng, đang giảng dạy tại một trường đại học ở Mỹ. 
+    Vật lộn với ngôn ngữ, văn hóa và cuộc sống mới, Pnin phải đối mặt với hàng loạt rắc rối: từ việc mất văn phòng làm việc, 
+    làm rơi răng giả cho đến việc đi nhầm tàu khi đi giảng bài.
+
+    Đây là một câu chuyện vừa hài hước vừa cảm động về một con người trí thức lạc lõng giữa thế giới hiện đại.`,
+    info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	 s2:{
+    title:"Kẻ phá đám",
+    author:"Jeff Kinney",
+    cat:"Thiếu nhi",
+    price:"390.000 VND",
+    img:"imgs/s2.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+s3:{
+    title:"Lý thuyết: Hãy để họ",
+    author:"Jeff Kinney",
+    cat:"Thiếu nhi",
+    price:"280.000 VND",
+    img:"imgs/s3.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+s4:{
+    title:"Phóng viên: Một tiểu thuyết",
+    author:"Jeff Kinney",
+    cat:"Thiếu nhi",
+    price:"300.000 VND",
+    img:"imgs/s4.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+s5:{
+    title:"Bí mật của những bí mật",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"290.000 VND",
+    img:"imgs/s5.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+s6:{
+    title:"Cô giúp việc",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"390.000 VND",
+    img:"imgs/s6.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "HẾT HÀNG",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s7:{
+    title:"Cuộc cạnh tranh nảy lửa",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"390.000 VND",
+    img:"imgs/s7.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s8:{
+    title:"Theo của Golden",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"390.000 VND",
+    img:"imgs/s8.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "HẾT HÀNG",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s9:{
+    title:"Hãy ăn kem của bạn",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"340.000 VND",
+    img:"imgs/s9.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "HẾT HÀNG",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s12:{
+    title:"Án mạng ở tận cùng thế giới",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"440.000 VND",
+    img:"imgs/s12.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+s13:{
+    title:"Những sinh vật vô cùng rực rỡ",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"290.000 VND",
+    img:"imgs/s13.jpg",
+    desc:"Câu chuyện vui nhộn về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s14:{
+    title:"Lần Đầu Tiên Tôi Nhìn Thấy Anh Ấy",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"290.000 VND",
+    img:"imgs/s14.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s15:{
+    title:"Người Phụ Nữ Vô Hình: Một Tiểu Thuyết Ly Kỳ",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"290.000 VND",
+    img:"imgs/s15.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s16:{
+    title:"Những điều con trai học được",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"360.000 VND",
+    img:"imgs/s16.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s17:{
+    title:"Những điều con trai học được",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"360.000 VND",
+    img:"imgs/s17.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s18:{
+    title:"Những điều con trai học được",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"360.000 VND",
+    img:"imgs/s18.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s19:{
+    title:"Án mạng ở tận cùng thế giới",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"440.000 VND",
+    img:"imgs/s19.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+s20:{
+    title:"Những sinh vật vô cùng rực rỡ",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"290.000 VND",
+    img:"imgs/s20.jpg",
+    desc:"Câu chuyện vui nhộn về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s21:{
+    title:"Lần Đầu Tiên Tôi Nhìn Thấy Anh Ấy",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"290.000 VND",
+    img:"imgs/s21.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s22:{
+    title:"Người Phụ Nữ Vô Hình: Một Tiểu Thuyết Ly Kỳ",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"290.000 VND",
+    img:"imgs/s22.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s23:{
+    title:"Những điều con trai học được",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"360.000 VND",
+    img:"imgs/s23.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s24:{
+    title:"Những điều con trai học được",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"360.000 VND",
+    img:"imgs/s24.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s25:{
+    title:"Những điều con trai học được",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"360.000 VND",
+    img:"imgs/s25.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+	s26:{
+    title:"Những điều con trai học được",
+    author:"Jeff Kinney",
+    cat:"Tiểu thuyết",
+    price:"360.000 VND",
+    img:"imgs/s26.jpg",
+    desc:"Câu chuyện hài hước về...",
+	stock: "Còn hàng",
+	info:`
+      <li><b>Nhà xuất bản:</b> Penguin Classics (7/12/2000)</li>
+      <li><b>Ngôn ngữ:</b> Tiếng Anh</li>
+      <li><b>Hình thức:</b> Bìa mềm</li>
+      <li><b>Số trang:</b> 176 trang</li>
+      <li><b>ISBN-10:</b> 0141183756</li>
+      <li><b>ISBN-13:</b> 978-0141183756</li>
+      <li><b>Kích thước:</b> 19.8 × 12.9 cm</li>
+    `
+  },
+};
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const book = books[id] || books["s1"];
+
+document.getElementById("p-img").src = book.img;
+document.getElementById("p-title").innerText = book.title;
+document.getElementById("bc-title").innerText = book.title;
+document.getElementById("p-author").innerText = book.author;
+document.getElementById("p-cat").innerText = book.cat;
+document.getElementById("p-price").innerText = book.price;
+document.getElementById("p-info").innerHTML = book.info;
+document.getElementById("tab0").innerHTML = book.desc;
+document.getElementById("tab1").innerHTML = book.info;
+
+function openTab(i){
+  document.querySelectorAll(".tab-header div").forEach((t,idx)=>{
+    t.classList.toggle("active",idx===i);
+  });
+  document.querySelectorAll(".tab-content").forEach((c,idx)=>{
+    c.classList.toggle("active",idx===i);
+  });
+}
+const btn = document.getElementById("buyBtn");
+
+if(book.stock === "Còn hàng"){
+  btn.innerText = "THÊM VÀO GIỎ HÀNG";
+  btn.style.background = "#4e8577";
+  btn.disabled = false;
+}else{
+  btn.innerText = "HẾT HÀNG";
+  btn.style.background = "#ccc";
+  btn.disabled = true;
+}
+let cart = [];
+
+document.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("buy-btn")) return;
+
+  // nếu nút là HẾT HÀNG → bỏ qua
+  if (e.target.innerText === "HẾT HÀNG") return;
+
+  const id = e.target.dataset.id;
+  const book = books[id];
+
+  cart.push(book);
+  localStorage.setItem("cart", JSON.stringify(cart));
+document.querySelector(".cart-count").innerText = cart.length;
+  // icon giỏ hàng
+  document.querySelector(".cart-count").innerText = cart.length;
+
+  // đổi nút
+  e.target.innerText = "Đã thêm vào giỏ hàng";
+  e.target.disabled = true;
+});
+
+
+
+</script>
+
+
+</body>
+</html>

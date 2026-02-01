@@ -1,0 +1,806 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>BookLand - FAQ</title>
+  <meta charset="UTF-8">
+  <title>Book Land</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../booklanddstore/style.css">
+	<style>
+		*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.header{
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+ h1 {
+            
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .faq-item {
+            margin-bottom: 32px;
+        }
+
+        .faq-item h2 {
+            font-size: 18px;
+            color: #0a7f6f;
+            margin-bottom: 12px;
+        }
+
+        .faq-item p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .faq-item ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .faq-item ul li {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .condition-list p {
+            margin-left: 12px;
+        }
+.header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+}
+
+/* LOGO */
+.logo img{
+  height: 55px;
+  padding-left: 150px;
+}
+
+/* SEARCH */
+.search-box{
+ 
+  display: flex;
+  width: 420px;
+  border: 2px solid #4e8577;
+  border-radius: 30px;
+  background: #fff;
+  padding: 2px;          /* QUAN TRỌNG: tạo khoảng để nút tròn */
+}
+
+
+.search-box input{
+  flex: 1;
+  border: none;
+  padding: 0px 18px;
+  outline: none;
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+
+.search-box button{
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;     /* TRÒN */
+  background: #4e8577;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+
+/* RIGHT */
+.header-actions{
+  display: flex;
+  padding-right: 150px;
+  gap: 18px;
+  color: #333;
+}
+
+.header-actions a{
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.lang{
+  font-size: 14px;
+}
+
+/* ICON */
+.icon{
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* CART */
+.cart{
+  position: relative;
+  cursor: pointer;
+}
+
+.cart i{
+  font-size: 22px;
+}
+
+.cart-count{
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #1e40ff;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+
+/* BANNER */
+.banner{
+  height: 180px;
+ 
+}
+
+.banner-content{
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  color: #fff;
+}
+/* MENU BAR */
+.main-menu{
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 15px 60px;
+ 
+}
+
+/* ALL CATEGORIES */
+.categories{
+  position: relative;
+  margin-left: 150px;
+}
+
+.categories-btn{
+  background: #4e8577;
+  color: #fff;
+  border: none;
+  padding: 14px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+	border-radius: 15px;
+}
+
+/* DROPDOWN */
+.categories-list{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 280px;
+  background: #fff;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  display: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 99;
+}
+
+.categories:hover .categories-list{
+  display: block;
+}
+
+.categories-list li a{
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+
+.categories-list li a:hover{
+  background: #f2f2f2;
+  color: #4e8577;
+}
+
+/* MENU LINKS */
+.menu-links{
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  margin-left: 40px;  /* CHÌA KHÓA */
+  padding: 0;
+  font-size: 100%;
+}
+
+.menu-links a{
+  text-decoration: none;
+  color: #333;
+  font-weight: 550;
+}
+
+.menu-links a:hover{
+  color: #4e8577;
+}
+.banner-dots{
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 5;
+}
+
+.dot{
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active{
+  background: #fff;
+}
+/* Dải xanh trên */
+.footer-top {
+  background: #4e8577;
+  display: flex;
+  justify-content: space-around;
+  padding: 20px 40px;
+  color: #fff;
+}
+
+.footer-top-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-top-item i {
+  font-size: 32px;
+}
+
+/* Nội dung chính */
+.footer-main {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding: 50px 80px;
+  background: #fff;
+}
+
+.footer-col h4 {
+  margin-bottom: 15px;
+  color: #4e8577;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #333;
+}
+
+.footer-col ul li a:hover {
+  color: #4e8577;
+}
+
+.footer-logo {
+  width: 120px;
+  margin-bottom: 15px;
+}
+
+/* Đăng ký email */
+.newsletter {
+  display: flex;
+  margin-top: 10px;
+}
+
+.newsletter input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  flex: 1;
+}
+
+.newsletter button {
+  background: #4e8577;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.newsletter button:hover {
+  opacity: 0.9;
+}
+
+/* Fanpage */
+.fanpage-img {
+  width: 100%;
+  border: 1px solid #ddd;
+}
+
+/* Bản quyền */
+.footer-bottom {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+.book-grid{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+  padding: 40px;
+}
+
+.book-card{
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.book-img{
+  position: relative;
+  overflow: hidden;
+}
+
+.book-img img{
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+/* hover overlay */
+.book-actions{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.book-img:hover .book-actions{
+  opacity: 1;
+}
+
+.book-actions button{
+  width: 45px;
+  height: 45px;
+  border: none;
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.book-actions i{
+  font-size: 18px;
+}
+
+.price{
+  color: #2f7d6d;
+  font-weight: bold;
+}
+
+.stock{
+  color: orange;
+  font-size: 14px;
+}
+.modal{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content{
+  background: #fff;
+  width: 800px;
+  padding: 30px;
+  position: relative;
+}
+
+.close{
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal-body{
+  display: flex;
+  gap: 30px;
+}
+
+.modal-body img{
+  width: 300px;
+  object-fit: cover;
+}
+
+.modal-price{
+  background: orange;
+  color: #fff;
+  padding: 8px 15px;
+  display: inline-block;
+  margin: 10px 0;
+}
+
+.add-cart-btn{
+  background: #2f7d6d;
+  color: #fff;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+.category-title{
+  display: flex;
+  align-items: center;          /* QUAN TRỌNG */
+  gap: 15px;
+  margin: 40px 40px 25px;
+}
+
+/* Khung chữ xanh */
+.category-label{
+  background: #2f7d6d;
+  color: #fff;
+  padding: 10px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;               /* QUAN TRỌNG */
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.col-md-3{
+		margin-left: 120px;
+	}
+.main-menu1{
+		text-align: center;
+		font-size: 110%;
+		margin-top: 100px;
+	}
+.banner1{
+  height: 300px;
+  background:url("imgs/pexels-rafael-cosquiere-1059286-2041540.jpg") center/cover no-repeat;
+  position: relative;
+	margin-top: -170px;
+}
+
+.main-menu1{
+  color: aliceblue;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+	margin-top: -70px;
+}
+	.main-menu1 a{
+		color: aliceblue;
+	}
+
+	</style>
+
+</head>
+
+<body>
+	<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="imgs/LOGO-removebg-preview (2).png" alt="Book Land">
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+      <input type="text" placeholder="Nhập từ khóa tìm kiếm">
+      <button>
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+    <!-- RIGHT ACTIONS -->
+    <div class="header-actions">
+      
+      <a href="dangky.html">Đăng ký</a>
+      <a href="dangnhap.html">Đăng nhập</a>
+
+      <!-- YÊU THÍCH -->
+      <i class="fa-regular fa-heart icon"></i>
+
+      <!-- GIỎ HÀNG -->
+      <div class="cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-count">0</span>
+      </div>
+    </div>
+
+  </div>
+	<nav class="main-menu">
+
+  <!-- ALL CATEGORIES -->
+  <div class="categories">
+    <button class="categories-btn">
+      <i class="fa-solid fa-bars"></i>
+      Tất cả các danh mục
+    </button>
+
+     <ul class="categories-list">
+      <li><a href="allbooks_.html">Tất cả sách</a></li>
+      <li><a href="vientuong_.html">Viễn tưởng</a></li>
+      <li><a href="phihucau_.html">Phi hư cấu</a></li>
+      <li><a href="thoca_.html">Thơ ca</a></li>
+      <li><a href="bookvn.html">Sách về Việt Nam</a></li>
+    </ul>
+  </div>
+
+  <!-- MENU RIGHT -->
+  <ul class="menu-links">
+    <li><a href="allbooks_.html">Tất cả sách</a></li>
+    <li><a href="newarrival_.html">Hàng mới về</a></li>
+    <li><a href="faq.html">Câu hỏi thường gặp</a></li>
+    <li><a href="contact.html">Liên hệ</a></li>
+    <li><a href="aboutus_.html">Về chúng tôi</a></li>
+  </ul>
+
+</nav>
+</header>
+
+
+<!-- BANNER -->
+<section class="banner">
+  <div class="banner-dots">
+    
+  </div>
+</section>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Giới thiệu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet"
+  href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="file:///C|/Users/ADMIN/Desktop/HK2(25-26)/TKWeb/BaiTapSP/7.HuynhBaoNgoc_1512/css/style.css">
+</head>
+
+<body>
+<!-- HEADER & MENU giống index -->
+<nav class="main-menu1">
+	<h3>Câu hỏi thường gặp</h3>
+  <a href="index.html">Trang chủ</a>
+</nav>
+<section class="banner1">
+</section>
+<section class="about">
+  <div class="container">
+    <h1>Câu hỏi thường gặp</h1>
+	  <div class="faq-item">
+            <h2>1. Làm thế nào để tìm một cuốn sách?</h2>
+            <p>
+                Bạn có thể dễ dàng tìm thấy kết quả bằng cách nhập tiêu đề, tác giả, mã ISBN, từ khóa
+                hoặc thẻ liên quan đến những gì bạn đang tìm kiếm (ví dụ: Du lịch, Văn học Nhật Bản, LGBT...)
+                vào thanh tìm kiếm ở đầu trang.
+            </p>
+            <p>
+                Bạn cũng có thể duyệt qua các danh mục được phân loại theo Thể loại và Tiểu thể loại,
+                hoặc thu hẹp kết quả bằng cách sử dụng các bộ lọc (Khoảng giá, Định dạng...).
+            </p>
+            <p>Chúc bạn duyệt web vui vẻ!</p>
+        </div>
+
+        <div class="faq-item">
+            <h2>2. Tôi có thể đặt mua những cuốn sách không có sẵn bằng cách nào?</h2>
+            <ul>
+                <li>Nếu những cuốn sách bạn cần không có sẵn, vui lòng gửi yêu cầu cho chúng tôi trên trang Facebook.</li>
+                <li>Hãy gửi tiêu đề và tình trạng sản phẩm bạn đang tìm, chúng tôi sẽ cung cấp báo giá tương ứng (hiệu lực trong 2 ngày).</li>
+                <li>Bạn sẽ được yêu cầu đặt cọc 50% giá trị báo giá.</li>
+                <li>Khi sách về đến nơi, chúng tôi sẽ thông báo và gửi đến địa chỉ giao hàng của bạn.</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h2>3. Nhà sách Gác Xép có cửa hàng bán lẻ không?</h2>
+            <p>
+                Vâng! Hãy đến thăm chúng tôi tại số 302, 23C đường Tông Đản, Hoàn Kiếm, Hà Nội.
+                Liên hệ qua Facebook để biết thêm thông tin về giờ mở cửa.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h2>4. Bạn định nghĩa tình trạng của một cuốn sách đã qua sử dụng như thế nào?</h2>
+
+            <div class="condition-list">
+                <p><strong>• Mới:</strong> Bản sao hoàn toàn mới, chưa qua sử dụng, tình trạng hoàn hảo.</p>
+
+                <p><strong>• Như mới:</strong> Sách trông như chưa từng được đọc, bìa và trang sách sạch sẽ, không ghi chú hay gấp nếp.</p>
+
+                <p><strong>• Rất tốt:</strong> Sách đã được đọc nhưng vẫn trong tình trạng tuyệt vời. Có thể có tên chủ sở hữu trước đó.</p>
+
+                <p><strong>• Chấp nhận được:</strong> Sách dễ đọc, các trang nguyên vẹn, có thể có nhiều ghi chú nhưng không che khuất nội dung.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h2>5. Tôi đặt hàng như thế nào?</h2>
+            <p>
+                Hiện tại, chúng tôi nhận đơn đặt hàng qua Facebook và Website.
+                Tuy nhiên, chỉ những đơn đặt hàng từ Website mới đủ điều kiện tham gia Chương trình Điểm thưởng.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h2>6. Phí vận chuyển / thời gian giao hàng là bao nhiêu?</h2>
+            <p>
+                Phí vận chuyển sẽ được hiển thị tại trang thanh toán sau khi bạn nhập thông tin giao hàng.
+            </p>
+            <p>
+                Thời gian giao hàng thường từ 1–2 ngày tại Hà Nội và 3–5 ngày đối với các tỉnh thành khác.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h2>7. Bạn cung cấp những phương thức thanh toán nào?</h2>
+            <p>
+                Chúng tôi chấp nhận COD, chuyển khoản ngân hàng, VNPay và Momo.
+                Ngoài ra, bạn có thể thanh toán bằng tiền mặt hoặc thẻ tín dụng khi mua trực tiếp tại cửa hàng.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h2>8. Làm thế nào để tôi lưu lại những cuốn sách mà tôi quan tâm?</h2>
+            <p>
+                Bạn có thể thêm sách vào Danh sách yêu thích bằng cách nhấn vào biểu tượng trái tim
+                bên dưới giá sản phẩm. Khi mua sản phẩm, sách sẽ tự động bị xóa khỏi danh sách.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h2>9. Chương trình điểm thưởng hoạt động như thế nào?</h2>
+            <p>
+                Chỉ những đơn hàng đặt qua Website mới được tích điểm.
+                Mỗi 10.000 VNĐ chi tiêu, bạn sẽ nhận được 1 điểm thưởng.
+            </p>
+            <p>
+                Điểm thưởng có thể dùng để đổi Miễn phí vận chuyển, Mã giảm giá, Quà tặng, v.v.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->	
+	<footer class="footer">
+  <!-- Dải trên cùng -->
+  <div class="footer-top">
+    <div class="footer-top-item">
+      <i class="fa-solid fa-truck"></i>
+      <div>
+        <strong>MIỄN PHÍ VẬN CHUYỂN</strong>
+        <p>Đơn hàng từ 500.000 VND</p>
+      </div>
+    </div>
+
+    <div class="footer-top-item">
+      <i class="fa-solid fa-rotate"></i>
+      <div>
+        <strong>DỄ DÀNG TIỆN LỢI</strong>
+        <p>Đặt sách theo yêu cầu</p>
+      </div>
+    </div>
+
+    <div class="footer-top-item">
+      <i class="fa-solid fa-gift"></i>
+      <div>
+        <strong>TÍCH ĐIỂM ĐỔI QUÀ</strong>
+        <p>Nhận nhiều ưu đãi</p>
+      </div>
+    </div>
+
+    <div class="footer-top-item">
+      <i class="fa-solid fa-star"></i>
+      <div>
+        <strong>DỊCH VỤ 5 SAO</strong>
+        <p>150+ ratings từ Facebook</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nội dung footer -->
+  <div class="footer-main">
+    <div class="footer-col">
+      <img src="imgs/LOGO-removebg-preview (2).png" alt="Book Land" class="footer-logo">
+      <p>
+        Book Land Bookstore:<br>
+        An online foreign-language bookstore based in Hanoi.
+      </p>
+      <p>Email: bookland@gmail.com</p>
+      <p>Phone: 0392115222</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>THÔNG TIN CHI TIẾT</h4>
+      <ul>
+        <li><a href="#">Về chúng tôi</a></li>
+        <li><a href="#">Hướng dẫn mua sách</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Liên hệ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>CHÍNH SÁCH</h4>
+      <ul>
+        <li><a href="#">Quy định sử dụng</a></li>
+        <li><a href="#">Chính sách bảo mật</a></li>
+        <li><a href="#">Chính sách vận chuyển</a></li>
+        <li><a href="#">Chính sách đổi trả</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>FANPAGE</h4>
+      <img src="imgs/fanpage.png" alt="Fanpage" class="fanpage-img">
+    </div>
+  </div>
+
+  <!-- Bản quyền -->
+  <div class="footer-bottom">
+   © 2026 Book Land Bookstore | Designed for BaoNgoc&amp;NgocHan
+  </div>
+</footer>
+</body>
+</html>
